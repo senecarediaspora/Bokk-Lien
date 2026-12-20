@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bokk Lien — SENE’Care Diaspora</title>
+  <meta name="description" content="Outil d'organisation budgétaire, partage fratrie et urgences sur justificatif pour la diaspora (France ↔ Sénégal)." />
+
+  <!-- Remplace TON-DOMAINE.COM par ton domaine personnalisé une fois configuré sur GitHub Pages -->
+  <link rel="canonical" href="https://TON-DOMAINE.COM/" />
+  <meta property="og:title" content="Bokk Lien — SENE’Care Diaspora" />
+  <meta property="og:description" content="Simulateur d'enveloppes, scripts, partage fratrie et cadre d'urgence (sans transit de fonds)." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://TON-DOMAINE.COM/" />
+
+  <style>
+    :root {
+      --violet: #2D004D;
+      --ambre: #F39200;
+      --creme: #FAF7F0;
+      --surface: #FFFFFF;
+      --texte: #1C0D26;
+      --muted: #5C4D68;
+      --bordure: rgba(45, 0, 77, 0.16);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--creme);
+      color: var(--texte);
+      line-height: 1.5;
+    }
+    header {
+      background: var(--violet);
+      color: var(--creme);
+      padding: 18px 20px;
+      border-bottom: 4px solid var(--ambre);
+    }
+    .wrap { max-width: 980px; margin: 0 auto; }
+    .brand { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; }
+    .badge {
+      display: inline-block;
+      background: var(--ambre);
+      color: var(--violet);
+      font-weight: 700;
+      font-size: 12px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    h1 { margin: 8px 0 4px; font-size: clamp(24px, 4vw, 34px); }
+    .hero-sub { margin: 0; color: rgba(250, 247, 240, 0.88); font-size: 15px; }
+
+    main { padding: 24px 20px 56px; }
+    .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 20px; }
+    .tab-btn {
+      border: 1.5px solid var(--violet);
+      background: var(--surface);
+      color: var(--violet);
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .tab-btn.active { background: var(--violet); color: var(--creme); }
+
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 16px; }
+    .card {
+      background: var(--surface);
+      border: 1.5px solid var(--bordure);
+      border-radius: 14px;
+      padding: 18px;
+    }
+    .kpi { font-size: 28px; font-weight: 800; color: var(--violet); margin: 4px 0; }
+    .field { margin-bottom: 14px; }
+    .field label { display: flex; justify-content: space-between; font-size: 14px; font-weight: 600; margin-bottom: 6px; }
+    input[type="range"], input[type="number"], input[type="email"], input[type="text"] {
+      width: 100%;
+    }
+    input[type="number"], input[type="email"], input[type="text"] {
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1.5px solid var(--bordure);
+      font-size: 15px;
+    }
+
+    .lock-box {
+      position: relative;
+      border: 2px dashed var(--ambre);
+      border-radius: 14px;
+      padding: 18px;
+      background: #FFFDF9;
+    }
+    .btn {
+      display: inline-block;
+      text-decoration: none;
+      text-align: center;
+      border: none;
+      border-radius: 10px;
+      padding: 12px 16px;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 14px;
+    }
+    .btn-ambre { background: var(--ambre); color: var(--violet); }
+    .btn-violet { background: var(--violet); color: var(--creme); }
+    .btn-ghost { background: transparent; border: 1.5px solid var(--violet); color: var(--violet); }
+
+    .disclaimer {
+      margin-top: 24px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      background: rgba(45, 0, 77, 0.06);
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(20, 0, 36, 0.65);
+      display: none; align-items: center; justify-content: center; padding: 16px; z-index: 50;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      width: 100%; max-width: 440px; background: var(--surface);
+      border-radius: 16px; padding: 22px; border: 2px solid var(--violet);
+    }
+    .hidden { display: none; }
+    .row-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
+    footer { text-align: center; padding: 24px 16px 40px; color: var(--muted); font-size: 13px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap brand">
+      <div>
+        <span class="badge">SENE’Care Diaspora</span>
+        <h1>Bokk Lien</h1>
+        <p class="hero-sub">Organisation budgétaire, partage fratrie et cadre d’urgence (France ↔ Sénégal)</p>
+      </div>
+      <div class="row-actions">
+        <button class="btn btn-ambre" type="button" onclick="openCaptureModal()">Recevoir le guide / récap</button>
+        <button class="btn btn-ghost" style="color:#FAF7F0;border-color:#FAF7F0;" type="button" onclick="openUnlockModal()">Débloquer l’accès</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <nav class="tabs" aria-label="Sections">
+      <button class="tab-btn active" data-tab="sim" type="button">1. Simulateur</button>
+      <button class="tab-btn" data-tab="scripts" type="button">2. Scripts (4 $)</button>
+      <button class="tab-btn" data-tab="fratrie" type="button">3. Fratrie & Urgences (10 $)</button>
+      <button class="tab-btn" data-tab="saas" type="button">4. Coordination (10 $/mois)</button>
+    </nav>
+
+    <!-- ONGLET 1 : SIMULATEUR -->
+    <section id="tab-sim" class="grid">
+      <div class="card">
+        <h2>Vos repères mensuels (€)</h2>
+        <div class="field">
+          <label for="income">Revenus nets en France <span id="incomeVal">2600 €</span></label>
+          <input id="income" type="number" min="500" max="15000" step="50" value="2600" />
+        </div>
+        <div class="field">
+          <label for="franceFix">Loyer, énergie, courses & transport <span id="franceFixVal">1560 €</span></label>
+          <input id="franceFix" type="range" min="400" max="4000" step="20" value="1560" />
+        </div>
+        <div class="field">
+          <label for="envoiPrev">Envoi mensuel prévu (Sénégal) <span id="envoiPrevVal">547 €</span></label>
+          <input id="envoiPrev" type="range" min="0" max="2000" step="10" value="547" />
+        </div>
+        <div class="field">
+          <label for="santePrev">Provision santé / justificatifs <span id="santePrevVal">150 €</span></label>
+          <input id="santePrev" type="range" min="0" max="1000" step="10" value="150" />
+        </div>
+        <div class="field">
+          <label for="fraisPrev">Frais de transfert & change estimés <span id="fraisPrevVal">127 €</span></label>
+          <input id="fraisPrev" type="range" min="0" max="350" step="5" value="127" />
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Synthèse reste à vivre</h2>
+        <p style="margin:0;color:var(--muted);">Total sorties & enveloppes</p>
+        <div class="kpi" id="totalOut">2 434 €</div>
+        <p style="margin:12px 0 0;color:var(--muted);">Marge restante estimée</p>
+        <div class="kpi" id="remaining">166 €</div>
+        <p id="statusNote" style="margin-top:12px;font-size:14px;"></p>
+
+        <div class="row-actions">
+          <a class="btn btn-ambre" href="URL_BOUTIQUE_4USD" target="_blank" rel="noopener">Accès Simulateur & Scripts (4 $)</a>
+          <a class="btn btn-violet" href="URL_BOUTIQUE_10USD" target="_blank" rel="noopener">Débloquer Fratrie & Urgences (10 $)</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ONGLET 2 : SCRIPTS (PALIER 4 $) -->
+    <section id="tab-scripts" class="hidden">
+      <div class="lock-box" data-tier="tier4">
+        <span class="badge">Palier 4 $ / ~4 €</span>
+        <h2>Scripts WhatsApp de cadrage</h2>
+        <div id="scriptsLocked">
+          <p>Débloquez les modèles prêts à copier pour poser un plafond mensuel ou demander un devis avant virement.</p>
+          <div class="row-actions">
+            <a class="btn btn-ambre" href="URL_BOUTIQUE_4USD" target="_blank" rel="noopener">Acheter l’accès (4 $)</a>
+            <button class="btn btn-ghost" type="button" onclick="openUnlockModal()">J’ai déjà un code d’accès</button>
+          </div>
+        </div>
+        <div id="scriptsUnlocked" class="hidden">
+          <p><strong>Plafond mensuel :</strong> « Salam, ce mois-ci mon enveloppe famille est fixée à [X] €. On fait le point le mois prochain. »</p>
+          <p><strong>Urgence santé :</strong> « Bon courage à la famille. Pour qu’on s’organise vite avec la fratrie, peux-tu envoyer le devis ou l’ordonnance ? »</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ONGLET 3 : FRATRIE & URGENCES (PALIER 10 $) -->
+    <section id="tab-fratrie" class="hidden">
+      <div class="lock-box" data-tier="tier10">
+        <span class="badge">Palier 10 $ / ~10 €</span>
+        <h2>Partage fratrie & validation d’urgence</h2>
+        <div id="fratrieLocked">
+          <p>Répartissez l’enveloppe entre frères et sœurs sans doublon et exigez un justificatif (devis/ordonnance) avant validation.</p>
+          <div class="row-actions">
+            <a class="btn btn-violet" href="URL_BOUTIQUE_10USD" target="_blank" rel="noopener">Débloquer (10 $)</a>
+            <button class="btn btn-ghost" type="button" onclick="openUnlockModal()">Entrer mon code</button>
+          </div>
+        </div>
+        <div id="fratrieUnlocked" class="hidden">
+          <div class="field">
+            <label for="nbSiblings">Nombre de membres participants dans la fratrie</label>
+            <input id="nbSiblings" type="number" min="1" max="12" value="3" />
+          </div>
+          <p>Part indicative par membre : <strong id="sharePerSibling">232 €</strong></p>
+          <label style="display:flex;gap:8px;align-items:center;font-size:14px;">
+            <input id="docCheck" type="checkbox" />
+            Devis ou ordonnance vérifié avant engagement
+          </label>
+        </div>
+      </div>
+    </section>
+
+    <!-- ONGLET 4 : SAAS COORDINATION -->
+    <section id="tab-saas" class="hidden">
+      <div class="card">
+        <span class="badge">Coordination (hors encaissement direct)</span>
+        <h2>Espace suivi partagé — 10 $/mois</h2>
+        <p>Centralisez les suivis de dossiers familiaux et l’orientation vers des structures partenaires.</p>
+        <a class="btn btn-violet" href="URL_SAAS_10M" target="_blank" rel="noopener">Ouvrir l’espace coordination</a>
+      </div>
+    </section>
+
+    <div class="disclaimer">
+      <strong>Cadre d’usage :</strong> Bokk Lien (SENE’Care Diaspora) est un outil d’organisation budgétaire et familiale. Aucun transfert de fonds, aucun intermédiaire financier et aucun avis médical ne sont fournis.
+    </div>
+  </main>
+
+  <!-- MODALE CAPTURE SYSTEME.IO -->
+  <div id="captureModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="Capture e-mail">
+    <div class="modal">
+      <h3>Recevoir le récapitulatif</h3>
+      <p style="font-size:14px;color:var(--muted);">Un e-mail court avec le lien de votre simulateur et les repères de cadrage.</p>
+      <form id="captureForm">
+        <div class="field">
+          <label for="capName">Prénom (optionnel)</label>
+          <input id="capName" type="text" placeholder="Ex. Aminata" />
+        </div>
+        <div class="field">
+          <label for="capEmail">Adresse e-mail *</label>
+          <input id="capEmail" type="email" required placeholder="vous@exemple.fr" />
+        </div>
+        <label style="display:flex;gap:8px;align-items:flex-start;font-size:13px;">
+          <input id="capConsent" type="checkbox" required />
+          <span>J’accepte de recevoir le récapitulatif Bokk Lien (désinscription en un clic).</span>
+        </label>
+        <div class="row-actions">
+          <button class="btn btn-ambre" type="submit">Envoyer</button>
+          <button class="btn btn-ghost" type="button" onclick="closeModals()">Fermer</button>
+        </div>
+        <p id="captureMsg" style="font-size:13px;margin-top:10px;"></p>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODALE DÉBLOCAGE CODE -->
+  <div id="unlockModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="Déblocage">
+    <div class="modal">
+      <h3>Activer mon accès</h3>
+      <p style="font-size:14px;color:var(--muted);">Saisissez le code reçu après votre commande (ex. <code>BOKK4</code> ou <code>BOKK10</code>).</p>
+      <div class="field">
+        <input id="unlockCode" type="text" placeholder="Code d’accès" />
+      </div>
+      <div class="row-actions">
+        <button class="btn btn-violet" type="button" onclick="applyUnlockCode()">Valider</button>
+        <button class="btn btn-ghost" type="button" onclick="closeModals()">Fermer</button>
+      </div>
+      <p id="unlockMsg" style="font-size:13px;margin-top:10px;"></p>
+    </div>
+  </div>
+
+  <footer>
+    Bokk Lien • SENE’Care Diaspora • <span id="domainFooter">TON-DOMAINE.COM</span>
+  </footer>
+  <script>
+    // CONFIG À PERSONNALISER AVANT PUBLICATION
+    const CONFIG = {
+      domain: "TON-DOMAINE.COM",
+      systemeWebhookUrl: "URL_WEBHOOK_OU_FORM_SYSTEME_IO", // Optionnel : endpoint POST
+      codes: {
+        tier4: ["BOKK4", "SENE4"],
+        tier10: ["BOKK10", "SENE10", "FRATRIE10"]
+      }
+    };
+
+    document.getElementById("domainFooter").textContent = CONFIG.domain;
+
+    // Navigation onglets
+    const tabButtons = document.querySelectorAll(".tab-btn");
+    tabButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        tabButtons.forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        const target = btn.dataset.tab;
+        ["sim", "scripts", "fratrie", "saas"].forEach((id) => {
+          document.getElementById("tab-" + id).classList.toggle("hidden", id !== target);
+        });
+      });
+    });
+
+    // Calcul simulateur
+    const ids = ["income", "franceFix", "envoiPrev", "santePrev", "fraisPrev"];
+    function updateSim() {
+      const income = Number(document.getElementById("income").value) || 0;
+      const franceFix = Number(document.getElementById("franceFix").value) || 0;
+      const envoiPrev = Number(document.getElementById("envoiPrev").value) || 0;
+      const santePrev = Number(document.getElementById("santePrev").value) || 0;
+      const fraisPrev = Number(document.getElementById("fraisPrev").value) || 0;
+
+      document.getElementById("incomeVal").textContent = income + " €";
+      document.getElementById("franceFixVal").textContent = franceFix + " €";
+      document.getElementById("envoiPrevVal").textContent = envoiPrev + " €";
+      document.getElementById("santePrevVal").textContent = santePrev + " €";
+      document.getElementById("fraisPrevVal").textContent = fraisPrev + " €";
+
+      const totalOut = franceFix + envoiPrev + santePrev + fraisPrev;
+      const remaining = income - totalOut;
+
+      document.getElementById("totalOut").textContent = totalOut.toLocaleString("fr-FR") + " €";
+      document.getElementById("remaining").textContent = remaining.toLocaleString("fr-FR") + " €";
+
+      const note = document.getElementById("statusNote");
+      if (remaining < 0) {
+        note.textContent = "Attention : vos enveloppes dépassent vos revenus nets. Ajustez l’envoi ou les frais avant validation.";
+        note.style.color = "#9E1B1B";
+      } else {
+        note.textContent = "Cadre équilibré : votre reste à vivre mensuel reste positif.";
+        note.style.color = "#2D004D";
+      }
+
+      const nbSiblings = Math.max(1, Number(document.getElementById("nbSiblings")?.value) || 1);
+      const familyPool = envoiPrev + santePrev;
+      const shareEl = document.getElementById("sharePerSibling");
+      if (shareEl) shareEl.textContent = Math.round(familyPool / nbSiblings) + " €";
+    }
+
+    ids.forEach((id) => document.getElementById(id).addEventListener("input", updateSim));
+    document.getElementById("nbSiblings")?.addEventListener("input", updateSim);
+    updateSim();
+
+    // Modales
+    function openCaptureModal() { document.getElementById("captureModal").classList.add("open"); }
+    function openUnlockModal() { document.getElementById("unlockModal").classList.add("open"); }
+    function closeModals() {
+      document.getElementById("captureModal").classList.remove("open");
+      document.getElementById("unlockModal").classList.remove("open");
+    }
+
+    // Déblocage persistant localStorage
+    function syncUnlocks() {
+      const level = localStorage.getItem("bokk_lien_level") || "none";
+      const has4 = level === "tier4" || level === "tier10";
+      const has10 = level === "tier10";
+      document.getElementById("scriptsLocked").classList.toggle("hidden", has4);
+      document.getElementById("scriptsUnlocked").classList.toggle("hidden", !has4);
+      document.getElementById("fratrieLocked").classList.toggle("hidden", has10);
+      document.getElementById("fratrieUnlocked").classList.toggle("hidden", !has10);
+    }
+
+    function applyUnlockCode() {
+      const code = (document.getElementById("unlockCode").value || "").trim().toUpperCase();
+      const msg = document.getElementById("unlockMsg");
+      if (CONFIG.codes.tier10.includes(code)) {
+        localStorage.setItem("bokk_lien_level", "tier10");
+        msg.textContent = "Accès complet (4 $ & 10 $) activé.";
+        syncUnlocks();
+      } else if (CONFIG.codes.tier4.includes(code)) {
+        localStorage.setItem("bokk_lien_level", "tier4");
+        msg.textContent = "Accès Simulateur & Scripts (4 $) activé.";
+        syncUnlocks();
+      } else {
+        msg.textContent = "Code non reconnu. Vérifiez votre confirmation d’achat.";
+      }
+    }
+
+    // Capture e-mail
+    document.getElementById("captureForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const payload = {
+        name: document.getElementById("capName").value.trim(),
+        email: document.getElementById("capEmail").value.trim(),
+        domain: CONFIG.domain,
+        source: "bokk-lien-github-pages"
+      };
+      const msg = document.getElementById("captureMsg");
+
+      if (CONFIG.systemeWebhookUrl && !CONFIG.systemeWebhookUrl.startsWith("URL_")) {
+        try {
+          await fetch(CONFIG.systemeWebhookUrl, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload)
+          });
+          msg.textContent = "C’est noté. Vérifiez votre boîte mail.";
+        } catch {
+          msg.textContent = "Envoi différé : réessayez ou ouvrez directement le formulaire Systeme.io.";
+        }
+      } else {
+        localStorage.setItem("bokk_lien_lead", JSON.stringify(payload));
+        msg.textContent = "Enregistré en local (ajoutez votre URL Systeme.io dans CONFIG pour l’envoi réel).";
+      }
+    });
+
+    syncUnlocks();
+  </script>
+</body>
+</html>
