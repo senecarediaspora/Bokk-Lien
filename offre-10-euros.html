@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Offre 10 € (10 $) — Partage Fratrie & Urgences | Bokk Lien</title>
+  <meta name="description" content="Calcul des parts entre frères et sœurs, validation d'urgence sur justificatif et scripts inclus — Bokk Lien par SENE’Care Diaspora." />
+  <style>
+    :root {
+      --violet: #2D004D;
+      --ambre: #F39200;
+      --creme: #FAF7F0;
+      --surface: #FFFFFF;
+      --texte: #1C0D26;
+      --muted: #5C4D68;
+      --bordure: rgba(45, 0, 77, 0.16);
+      --ok: #15623A;
+      --warn: #9E1B1B;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--creme);
+      color: var(--texte);
+      line-height: 1.5;
+    }
+    .wrap { max-width: 960px; margin: 0 auto; }
+    header {
+      background: var(--violet);
+      color: var(--creme);
+      padding: 20px;
+      border-bottom: 4px solid var(--ambre);
+    }
+    .brand { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; }
+    .badge {
+      display: inline-block;
+      background: var(--ambre);
+      color: var(--violet);
+      font-weight: 800;
+      font-size: 12px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    h1 { margin: 8px 0 4px; font-size: clamp(24px, 4vw, 32px); }
+    h2 { margin: 0 0 10px; font-size: 19px; color: var(--violet); }
+    h3 { margin: 0 0 8px; font-size: 16px; color: var(--violet); }
+    .hero-sub { margin: 0; color: rgba(250, 247, 240, 0.9); font-size: 15px; }
+
+    main { padding: 22px 20px 56px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 16px; }
+    .card {
+      background: var(--surface);
+      border: 1.5px solid var(--bordure);
+      border-radius: 14px;
+      padding: 18px;
+    }
+    .price-box {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      margin: 8px 0 12px;
+    }
+    .price { font-size: 32px; font-weight: 900; color: var(--violet); }
+    .muted { color: var(--muted); font-size: 14px; }
+    .kpi { font-size: 26px; font-weight: 800; color: var(--violet); margin: 2px 0; }
+    .field { margin-bottom: 12px; }
+    .field label { display: flex; justify-content: space-between; font-size: 14px; font-weight: 600; margin-bottom: 4px; gap: 8px; }
+    input[type="range"], input[type="number"], input[type="text"] { width: 100%; }
+    input[type="number"], input[type="text"] {
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1.5px solid var(--bordure);
+      font-size: 15px;
+    }
+
+    .check-row {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1.5px solid var(--bordure);
+      background: #FFFDF9;
+      margin-bottom: 8px;
+      font-size: 14px;
+    }
+    .script-box {
+      background: #FFFDF9;
+      border: 1.5px solid var(--bordure);
+      border-left: 4px solid var(--ambre);
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 12px;
+    }
+    .script-text { margin: 6px 0 10px; font-size: 14px; white-space: pre-line; }
+
+    .btn {
+      display: inline-block;
+      text-decoration: none;
+      text-align: center;
+      border: none;
+      border-radius: 10px;
+      padding: 11px 16px;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 14px;
+    }
+    .btn-ambre { background: var(--ambre); color: var(--violet); }
+    .btn-violet { background: var(--violet); color: var(--creme); }
+    .btn-ghost { background: transparent; border: 1.5px solid var(--violet); color: var(--violet); }
+    .btn-light { background: transparent; border: 1.5px solid var(--creme); color: var(--creme); }
+    .btn-sm { padding: 7px 12px; font-size: 13px; }
+    .row-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
+
+    .list { padding-left: 18px; margin: 8px 0; font-size: 14px; }
+    .list li { margin-bottom: 5px; }
+    .status-pill {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      background: rgba(45, 0, 77, 0.08);
+      color: var(--violet);
+    }
+    .disclaimer {
+      margin-top: 24px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      background: rgba(45, 0, 77, 0.06);
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .hidden { display: none; }
+    footer { text-align: center; padding: 24px 16px 40px; color: var(--muted); font-size: 13px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap brand">
+      <div>
+        <span class="badge">SENE’Care Diaspora • Bokk Lien</span>
+        <h1>Partage Fratrie & Urgences</h1>
+        <p class="hero-sub">Module avancé — Répartir l’effort entre frères et sœurs et cadrer les urgences sur justificatif</p>
+      </div>
+      <div class="row-actions" style="margin-top:0;">
+        <a class="btn btn-light" href="./index.html">Retour accueil</a>
+        <a class="btn btn-ambre" href="./offre-4-euros.html">Voir l’offre 4 €</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="grid">
+      <!-- FICHE OFFRE 10 € -->
+      <div class="card">
+        <span class="status-pill">Paiement unique • Inclut 4 €</span>
+        <div class="price-box">
+          <span class="price">10 €</span>
+          <span class="muted">(10 $US sur boutique)</span>
+        </div>
+        <p class="muted">Conçu pour les fratries qui veulent éviter les doublons, partager les enveloppes équitablement et exiger un justificatif avant tout engagement.</p>
+        <ul class="list">
+          <li>Calculateur de parts égales ou pondérées entre membres</li>
+          <li>Checklist de validation d’urgence (devis / ordonnance)</li>
+          <li>Accès complet aux scripts WhatsApp (module 4 € inclus)</li>
+        </ul>
+
+        <div class="row-actions">
+          <a class="btn btn-violet" id="buy10Btn" href="URL_BOUTIQUE_10USD" target="_blank" rel="noopener">Commander (10 $ / ≈ 10 €)</a>
+          <a class="btn btn-ghost" href="./index.html#tab-offres">Comparer les offres</a>
+        </div>
+
+        <hr style="border:none;border-top:1px solid var(--bordure);margin:16px 0;" />
+
+        <h2>Activer mon accès 10 €</h2>
+        <div class="field">
+          <label for="code10">Code d’accès (ex. <code>BOKK10</code>)</label>
+          <input id="code10" type="text" placeholder="Entrez votre code" />
+        </div>
+        <button class="btn btn-ambre" type="button" onclick="unlock10()">Débloquer le module complet</button>
+        <p id="code10Msg" class="muted" style="margin-top:8px;"></p>
+      </div>
+
+      <!-- CALCULATEUR FRATRIE & URGENCE -->
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+          <h2 style="margin:0;">Simulateur fratrie (€)</h2>
+          <span class="status-pill" id="tier10Badge">Aperçu</span>
+        </div>
+
+        <div class="field" style="margin-top:10px;">
+          <label for="envoiBase">Enveloppe quotidienne / envoi mensuel <span id="envoiBaseV">547 €</span></label>
+          <input id="envoiBase" type="range" min="0" max="1500" step="5" value="547" />
+        </div>
+        <div class="field">
+          <label for="santeBase">Provision santé / urgences <span id="santeBaseV">150 €</span></label>
+          <input id="santeBase" type="range" min="0" max="1200" step="10" value="150" />
+        </div>
+        <div class="field">
+          <label for="urgenceExtra">Montant d’une urgence ponctuelle (devis) <span id="urgenceExtraV">0 €</span></label>
+          <input id="urgenceExtra" type="number" min="0" max="10000" step="10" value="0" />
+        </div>
+        <div class="field">
+          <label for="nbMembres">Nombre de membres participants dans la fratrie</label>
+          <input id="nbMembres" type="number" min="1" max="12" value="3" />
+        </div>
+
+        <p class="muted" style="margin:8px 0 0;">Total familial à répartir</p>
+        <div class="kpi" id="poolKpi">697 €</div>
+        <p class="muted" style="margin:8px 0 0;">Part indicative par membre</p>
+        <div class="kpi" id="shareKpi">232 €</div>
+        <p id="readyNote" style="margin-top:8px;font-size:13px;font-weight:700;color:var(--muted);"></p>
+      </div>
+    </section>
+
+    <!-- CHECKLIST JUSTIFICATIF & SCRIPTS INCLUS -->
+    <section class="grid" style="margin-top:18px;">
+      <div class="card">
+        <h2>Checklist avant validation d’une urgence</h2>
+        <label class="check-row">
+          <input class="urg-check" type="checkbox" />
+          <span>Devis ou ordonnance lisible, daté et nominatif reçu (pas de demande orale seule).</span>
+        </label>
+        <label class="check-row">
+          <input class="urg-check" type="checkbox" />
+          <span>Montant vérifié auprès de la fratrie pour éviter tout paiement en double.</span>
+        </label>
+        <label class="check-row">
+          <input class="urg-check" type="checkbox" />
+          <span>Part de chacun confirmée avant engagement (ou plafond reporté au cycle suivant).</span>
+        </label>
+        <p id="checkSummary" class="muted" style="margin-top:8px;">0 / 3 critères cochés.</p>
+      </div>
+
+      <div class="card">
+        <h2>Scripts WhatsApp inclus (module 4 €)</h2>
+        <div class="script-box">
+          <strong>Demander le justificatif</strong>
+          <p class="script-text" id="scUrg">Bon courage à la famille. Pour qu’on s’organise vite avec la fratrie, peux-tu envoyer la photo du devis ou de l’ordonnance datée avant validation ?</p>
+          <button class="btn btn-ghost btn-sm" type="button" onclick="copyScript('scUrg', this)">Copier</button>
+        </div>
+        <div id="locked10Note">
+          <p class="muted">Les scripts complémentaires de cadrage fratrie se débloquent avec un code <code>BOKK10</code> (ou après commande).</p>
+        </div>
+        <div id="unlocked10Scripts" class="hidden">
+          <div class="script-box">
+            <strong>Répartir la part équitable</strong>
+            <p class="script-text" id="scShare">Pour éviter les doublons, la part de chacun sur ce dossier est estimée à [PART] €. Qui confirme sa participation aujourd’hui ?</p>
+            <button class="btn btn-ghost btn-sm" type="button" onclick="copyScript('scShare', this)">Copier</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="disclaimer">
+      <strong>Cadre d’usage :</strong> Bokk Lien (SENE’Care Diaspora) est un outil d’organisation familiale. Aucun transfert de fonds, aucun intermédiaire financier et aucun avis médical ne sont fournis.
+    </div>
+  </main>
+
+  <footer>
+    Bokk Lien • SENE’Care Diaspora • Offre 10 €
+  </footer>
+
+  <script>
+    const CODES_10 = ["BOKK10", "SENE10", "FRATRIE10"];
+
+    const buyBtn = document.getElementById("buy10Btn");
+    if (buyBtn.getAttribute("href").startsWith("URL_")) {
+      buyBtn.addEventListener("click", (e) => {
+        e.preventDefault();
+        alert("Collez d’abord votre lien boutique 10 $ dans l’attribut href de #buy10Btn (ou utilisez le code BOKK10 pour tester).");
+      });
+    }
+
+    function fmt(n) { return Math.round(n).toLocaleString("fr-FR") + " €"; }
+
+    function calcFratrie() {
+      const envoi = Number(document.getElementById("envoiBase").value) || 0;
+      const sante = Number(document.getElementById("santeBase").value) || 0;
+      const urgence = Number(document.getElementById("urgenceExtra").value) || 0;
+      const nb = Math.max(1, Number(document.getElementById("nbMembres").value) || 1);
+
+      document.getElementById("envoiBaseV").textContent = fmt(envoi);
+      document.getElementById("santeBaseV").textContent = fmt(sante);
+      document.getElementById("urgenceExtraV").textContent = fmt(urgence);
+
+      const pool = envoi + sante + urgence;
+      const share = pool / nb;
+
+      document.getElementById("poolKpi").textContent = fmt(pool);
+      document.getElementById("shareKpi").textContent = fmt(share);
+
+      const shareScript = document.getElementById("scShare");
+      if (shareScript) {
+        shareScript.textContent = `Pour éviter les doublons, la part de chacun sur ce dossier est estimée à ${fmt(share)}. Qui confirme sa participation aujourd’hui ?`;
+      }
+      updateChecks();
+    }
+
+    function updateChecks() {
+      const boxes = [...document.querySelectorAll(".urg-check")];
+      const done = boxes.filter((b) => b.checked).length;
+      document.getElementById("checkSummary").textContent = `${done} / ${boxes.length} critères cochés.`;
+      const note = document.getElementById("readyNote");
+      if (done === boxes.length) {
+        note.textContent = "Checklist complète : dossier prêt pour décision collective.";
+        note.style.color = "var(--ok)";
+      } else {
+        note.textContent = "Complétez les justificatifs avant de valider l’engagement.";
+        note.style.color = "var(--warn)";
+      }
+    }
+
+    ["envoiBase", "santeBase", "urgenceExtra", "nbMembres"].forEach((id) => {
+      document.getElementById(id).addEventListener("input", calcFratrie);
+    });
+    document.querySelectorAll(".urg-check").forEach((b) => b.addEventListener("change", updateChecks));
+    calcFratrie();
+
+    function sync10() {
+      const ok = localStorage.getItem("bokk_lien_level") === "tier10";
+      document.getElementById("tier10Badge").textContent = ok ? "Débloqué" : "Aperçu";
+      document.getElementById("locked10Note").classList.toggle("hidden", ok);
+      document.getElementById("unlocked10Scripts").classList.toggle("hidden", !ok);
+    }
+
+    function unlock10() {
+      const val = (document.getElementById("code10").value || "").trim().toUpperCase();
+      const msg = document.getElementById("code10Msg");
+      if (CODES_10.includes(val)) {
+        localStorage.setItem("bokk_lien_level", "tier10");
+        msg.textContent = "Accès 10 € (et scripts 4 € inclus) activé.";
+      } else {
+        msg.textContent = "Code invalide. Essayez BOKK10 pour tester.";
+      }
+      sync10();
+    }
+
+    function copyScript(id, btn) {
+      const txt = document.getElementById(id).textContent;
+      navigator.clipboard?.writeText(txt).then(() => {
+        const old = btn.textContent;
+        btn.textContent = "Copié !";
+        setTimeout(() => (btn.textContent = old), 1300);
+      });
+    }
+
+    sync10();
+  </script>
+</body>
+</html>
