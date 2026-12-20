@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Offre 4 € (4 $) — Simulateur & Scripts | Bokk Lien</title>
+  <meta name="description" content="Accès Simulateur d'enveloppes et scripts WhatsApp prêts à copier — Bokk Lien par SENE’Care Diaspora." />
+  <style>
+    :root {
+      --violet: #2D004D;
+      --ambre: #F39200;
+      --creme: #FAF7F0;
+      --surface: #FFFFFF;
+      --texte: #1C0D26;
+      --muted: #5C4D68;
+      --bordure: rgba(45, 0, 77, 0.16);
+      --ok: #15623A;
+      --warn: #9E1B1B;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--creme);
+      color: var(--texte);
+      line-height: 1.5;
+    }
+    .wrap { max-width: 960px; margin: 0 auto; }
+    header {
+      background: var(--violet);
+      color: var(--creme);
+      padding: 20px;
+      border-bottom: 4px solid var(--ambre);
+    }
+    .brand { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; }
+    .badge {
+      display: inline-block;
+      background: var(--ambre);
+      color: var(--violet);
+      font-weight: 800;
+      font-size: 12px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    h1 { margin: 8px 0 4px; font-size: clamp(24px, 4vw, 32px); }
+    h2 { margin: 0 0 10px; font-size: 19px; color: var(--violet); }
+    .hero-sub { margin: 0; color: rgba(250, 247, 240, 0.9); font-size: 15px; }
+
+    main { padding: 22px 20px 56px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 16px; }
+    .card {
+      background: var(--surface);
+      border: 1.5px solid var(--bordure);
+      border-radius: 14px;
+      padding: 18px;
+    }
+    .price-box {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      margin: 8px 0 12px;
+    }
+    .price { font-size: 32px; font-weight: 900; color: var(--violet); }
+    .muted { color: var(--muted); font-size: 14px; }
+    .kpi { font-size: 26px; font-weight: 800; color: var(--violet); margin: 2px 0; }
+    .field { margin-bottom: 12px; }
+    .field label { display: flex; justify-content: space-between; font-size: 14px; font-weight: 600; margin-bottom: 4px; }
+    input[type="range"], input[type="number"], input[type="text"] { width: 100%; }
+    input[type="number"], input[type="text"] {
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1.5px solid var(--bordure);
+      font-size: 15px;
+    }
+
+    .script-box {
+      background: #FFFDF9;
+      border: 1.5px solid var(--bordure);
+      border-left: 4px solid var(--ambre);
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 12px;
+    }
+    .script-text { margin: 6px 0 10px; font-size: 14px; white-space: pre-line; }
+
+    .btn {
+      display: inline-block;
+      text-decoration: none;
+      text-align: center;
+      border: none;
+      border-radius: 10px;
+      padding: 11px 16px;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 14px;
+    }
+    .btn-ambre { background: var(--ambre); color: var(--violet); }
+    .btn-violet { background: var(--violet); color: var(--creme); }
+    .btn-ghost { background: transparent; border: 1.5px solid var(--violet); color: var(--violet); }
+    .btn-light { background: transparent; border: 1.5px solid var(--creme); color: var(--creme); }
+    .btn-sm { padding: 7px 12px; font-size: 13px; }
+    .row-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
+
+    .list { padding-left: 18px; margin: 8px 0; font-size: 14px; }
+    .list li { margin-bottom: 5px; }
+    .status-pill {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      background: rgba(45, 0, 77, 0.08);
+      color: var(--violet);
+    }
+    .disclaimer {
+      margin-top: 24px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      background: rgba(45, 0, 77, 0.06);
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .hidden { display: none; }
+    footer { text-align: center; padding: 24px 16px 40px; color: var(--muted); font-size: 13px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap brand">
+      <div>
+        <span class="badge">SENE’Care Diaspora • Bokk Lien</span>
+        <h1>Simulateur & Scripts Diaspora</h1>
+        <p class="hero-sub">Module d’entrée — Poser son cadre budgétaire et ses limites sans culpabilité</p>
+      </div>
+      <div class="row-actions" style="margin-top:0;">
+        <a class="btn btn-light" href="./index.html">Retour accueil</a>
+        <a class="btn btn-ambre" href="./offre-10-euros.html">Passer à 10 € (Fratrie)</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="grid">
+      <!-- FICHE OFFRE 4 € -->
+      <div class="card">
+        <span class="status-pill">Paiement unique</span>
+        <div class="price-box">
+          <span class="price">4 €</span>
+          <span class="muted">(4 $US sur boutique)</span>
+        </div>
+        <p class="muted">Idéal pour démarrer : visualisez votre reste à vivre réel en France et copiez des messages clairs pour cadrer les envois.</p>
+        <ul class="list">
+          <li>Simulateur d’enveloppes (charges France, envois, frais, SaaS)</li>
+          <li>4 scripts WhatsApp prêts à copier (plafond, devis, fratrie, relance)</li>
+          <li>Activation immédiate par code après commande</li>
+        </ul>
+
+        <div class="row-actions">
+          <a class="btn btn-ambre" id="buy4Btn" href="URL_BOUTIQUE_4USD" target="_blank" rel="noopener">Commander (4 $ / ≈ 4 €)</a>
+          <a class="btn btn-ghost" href="./index.html#tab-offres">Comparer les offres</a>
+        </div>
+
+        <hr style="border:none;border-top:1px solid var(--bordure);margin:16px 0;" />
+
+        <h2>Activer mes scripts</h2>
+        <div class="field">
+          <label for="code4">Code d’accès (ex. <code>BOKK4</code>)</label>
+          <input id="code4" type="text" placeholder="Entrez votre code" />
+        </div>
+        <button class="btn btn-violet" type="button" onclick="unlock4()">Débloquer les scripts</button>
+        <p id="code4Msg" class="muted" style="margin-top:8px;"></p>
+      </div>
+
+      <!-- SIMULATEUR INTÉGRÉ -->
+      <div class="card">
+        <h2>Simulateur rapide (€)</h2>
+        <div class="field">
+          <label for="inc">Revenus nets en France <span id="incV">2 600 €</span></label>
+          <input id="inc" type="number" min="500" max="15000" step="50" value="2600" />
+        </div>
+        <div class="field">
+          <label for="fix">Charges fixes France (loyer, énergie, courses) <span id="fixV">1 560 €</span></label>
+          <input id="fix" type="range" min="400" max="3500" step="20" value="1560" />
+        </div>
+        <div class="field">
+          <label for="env">Envoi mensuel prévu (Sénégal) <span id="envV">547 €</span></label>
+          <input id="env" type="range" min="0" max="1500" step="5" value="547" />
+        </div>
+        <div class="field">
+          <label for="san">Provision santé / justificatifs <span id="sanV">150 €</span></label>
+          <input id="san" type="range" min="0" max="1000" step="10" value="150" />
+        </div>
+        <div class="field">
+          <label for="fra">Frais de transfert & change <span id="fraV">127 €</span></label>
+          <input id="fra" type="range" min="0" max="250" step="1" value="127" />
+        </div>
+        <div class="field">
+          <label for="saas">Abonnement SaaS coordination <span id="saasV">10 €</span></label>
+          <input id="saas" type="range" min="0" max="100" step="1" value="10" />
+        </div>
+
+        <p class="muted" style="margin:8px 0 0;">Total sorties & enveloppes</p>
+        <div class="kpi" id="outKpi">2 394 €</div>
+        <p class="muted" style="margin:8px 0 0;">Marge restante (avant épargne perso)</p>
+        <div class="kpi" id="remKpi">206 €</div>
+        <p id="simNote" style="margin-top:8px;font-size:13px;font-weight:700;"></p>
+      </div>
+    </section>
+
+    <!-- SCRIPTS WHATSAPP -->
+    <section class="card" style="margin-top:18px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+        <h2 style="margin:0;">Scripts WhatsApp inclus</h2>
+        <span class="status-pill" id="lockStatus">Aperçu (1/4)</span>
+      </div>
+
+      <div class="script-box">
+        <strong>1. Poser son plafond mensuel</strong>
+        <p class="script-text" id="sc1">Salam, ce mois-ci mon budget fixe est déjà bouclé : mon enveloppe famille est de [MONTANT] €. Pour les imprévus, on fait le point ensemble avec la fratrie.</p>
+        <button class="btn btn-ghost btn-sm" type="button" onclick="copyScript('sc1', this)">Copier</button>
+      </div>
+
+      <div id="lockedScripts">
+        <p class="muted">Les scripts 2, 3 et 4 se débloquent dès validation du code (ou automatiquement après achat de l’offre 4 €).</p>
+      </div>
+
+      <div id="unlockedScripts" class="hidden">
+        <div class="script-box">
+          <strong>2. Demander un devis ou une ordonnance</strong>
+          <p class="script-text" id="sc2">Bon courage à la famille. Pour qu’on s’organise vite et sans erreur, peux-tu envoyer la photo du devis ou de l’ordonnance datée avant validation ?</p>
+          <button class="btn btn-ghost btn-sm" type="button" onclick="copyScript('sc2', this)">Copier</button>
+        </div>
+        <div class="script-box">
+          <strong>3. Proposer le partage fratrie</strong>
+          <p class="script-text" id="sc3">Pour éviter les doublons et alléger la charge de chacun, je propose qu’on répartisse cette enveloppe entre frères et sœurs. Qui peut confirmer sa part ?</p>
+          <button class="btn btn-ghost btn-sm" type="button" onclick="copyScript('sc3', this)">Copier</button>
+        </div>
+        <div class="script-box">
+          <strong>4. Reporter une demande hors budget</strong>
+          <p class="script-text" id="sc4">J’ai bien noté ta demande. Elle ne rentre pas dans mon enveloppe de ce mois-ci : on la réévalue au prochain cycle avec un chiffrage clair.</p>
+          <button class="btn btn-ghost btn-sm" type="button" onclick="copyScript('sc4', this)">Copier</button>
+        </div>
+      </div>
+    </section>
+
+    <div class="disclaimer">
+      <strong>Cadre d’usage :</strong> Bokk Lien (SENE’Care Diaspora) est un outil d’organisation budgétaire. Aucun transfert de fonds, aucun intermédiaire financier et aucun avis médical ne sont fournis.
+    </div>
+  </main>
+
+  <footer>
+    Bokk Lien • SENE’Care Diaspora • Offre 4 €
+  </footer>
+
+  <script>
+    const CODES_4 = ["BOKK4", "SENE4"];
+    const CODES_10 = ["BOKK10", "SENE10", "FRATRIE10"];
+
+    const buyBtn = document.getElementById("buy4Btn");
+    if (buyBtn.getAttribute("href").startsWith("URL_")) {
+      buyBtn.addEventListener("click", (e) => {
+        e.preventDefault();
+        alert("Collez d’abord votre lien boutique 4 $ dans l’attribut href de #buy4Btn (ou utilisez le code BOKK4 pour tester).");
+      });
+    }
+
+    function fmt(n) { return Math.round(n).toLocaleString("fr-FR") + " €"; }
+
+    function calc() {
+      const inc = Number(document.getElementById("inc").value) || 0;
+      const fix = Number(document.getElementById("fix").value) || 0;
+      const env = Number(document.getElementById("env").value) || 0;
+      const san = Number(document.getElementById("san").value) || 0;
+      const fra = Number(document.getElementById("fra").value) || 0;
+      const saas = Number(document.getElementById("saas").value) || 0;
+
+      document.getElementById("incV").textContent = fmt(inc);
+      document.getElementById("fixV").textContent = fmt(fix);
+      document.getElementById("envV").textContent = fmt(env);
+      document.getElementById("sanV").textContent = fmt(san);
+      document.getElementById("fraV").textContent = fmt(fra);
+      document.getElementById("saasV").textContent = fmt(saas);
+
+      const out = fix + env + san + fra + saas;
+      const rem = inc - out;
+      document.getElementById("outKpi").textContent = fmt(out);
+      document.getElementById("remKpi").textContent = fmt(rem);
+
+      const note = document.getElementById("simNote");
+      if (rem < 0) {
+        note.textContent = "Attention : budget dépassé. Réduisez l’envoi ou les frais avant validation.";
+        note.style.color = "var(--warn)";
+      } else {
+        note.textContent = "Reste à vivre positif : cadre mensuel tenable.";
+        note.style.color = "var(--ok)";
+      }
+    }
+
+    ["inc", "fix", "env", "san", "fra", "saas"].forEach((id) => {
+      document.getElementById(id).addEventListener("input", calc);
+    });
+    calc();
+
+    function syncUnlock() {
+      const lvl = localStorage.getItem("bokk_lien_level") || "none";
+      const ok = lvl === "tier4" || lvl === "tier10";
+      document.getElementById("lockedScripts").classList.toggle("hidden", ok);
+      document.getElementById("unlockedScripts").classList.toggle("hidden", !ok);
+      document.getElementById("lockStatus").textContent = ok ? "Débloqué (4/4)" : "Aperçu (1/4)";
+    }
+
+    function unlock4() {
+      const val = (document.getElementById("code4").value || "").trim().toUpperCase();
+      const msg = document.getElementById("code4Msg");
+      if (CODES_10.includes(val)) {
+        localStorage.setItem("bokk_lien_level", "tier10");
+        msg.textContent = "Accès complet activé.";
+      } else if (CODES_4.includes(val)) {
+        localStorage.setItem("bokk_lien_level", "tier4");
+        msg.textContent = "Scripts 4 € débloqués.";
+      } else {
+        msg.textContent = "Code invalide. Essayez BOKK4 pour tester.";
+      }
+      syncUnlock();
+    }
+
+    function copyScript(id, btn) {
+      const txt = document.getElementById(id).textContent;
+      navigator.clipboard?.writeText(txt).then(() => {
+        const old = btn.textContent;
+        btn.textContent = "Copié !";
+        setTimeout(() => (btn.textContent = old), 1300);
+      });
+    }
+
+    syncUnlock();
+  </script>
+</body>
+</html>
